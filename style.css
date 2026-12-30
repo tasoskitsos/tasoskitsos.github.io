@@ -29,7 +29,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 /* Top bar */
 .topbar { position: sticky; top: 0; z-index: 10; background: #ffffff; border-bottom: 1px solid #dddddd; }
 .topbar-inner { max-width: calc(var(--page) + 48px); margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 8px 24px; }
-.site-name { color: var(--ink); text-decoration: none; font-weight: 600; line-height: 1.3; }
+.site-name { color: var(--ink); text-decoration: none; font-weight: 600; line-height: 1.3; font-size: 22px; }
 .site-name span { display: block; font-weight: 400; font-style: italic; font-size: 14px; color: var(--grey); white-space: nowrap; }
 .menu { list-style: none; margin: 0; padding: 0; display: flex; gap: 0 18px; }
 .menu a { display: block; padding: 6px 0; color: var(--ink); text-decoration: none; text-transform: uppercase; letter-spacing: .04em; font-size: 13px; white-space: nowrap; }
