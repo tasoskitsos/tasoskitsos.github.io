@@ -1,0 +1,112 @@
+/* Tasos Kitsos website: the look of the page.
+   You do not need to edit this file to change the text. */
+
+@font-face { font-family: "Source Serif 4"; src: url("source-serif.woff2") format("woff2"); font-weight: 200 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Source Serif 4"; src: url("source-serif-italic.woff2") format("woff2"); font-weight: 200 900; font-style: italic; font-display: swap; }
+
+:root {
+  --ink: #000000;
+  --grey: #555555;
+  --accent: #8a2b1a;
+  --tint: #f8f1ed;
+  --page: 960px;
+  --text: 720px;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html { scroll-padding-top: 92px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #ffffff; color: var(--ink); font-family: "Source Serif 4", Georgia, "Times New Roman", serif; font-size: 17px; line-height: 1.6; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 16px; top: 12px; z-index: 20; background: #ffffff; padding: 8px 12px; }
+
+/* Top bar */
+.topbar { position: sticky; top: 0; z-index: 10; background: #ffffff; border-bottom: 1px solid #dddddd; }
+.topbar-inner { max-width: calc(var(--page) + 48px); margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 8px 24px; }
+.site-name { color: var(--ink); text-decoration: none; font-weight: 600; line-height: 1.3; }
+.site-name span { display: block; font-weight: 400; font-style: italic; font-size: 14px; color: var(--grey); white-space: nowrap; }
+.menu { list-style: none; margin: 0; padding: 0; display: flex; gap: 0 18px; }
+.menu a { display: block; padding: 6px 0; color: var(--ink); text-decoration: none; text-transform: uppercase; letter-spacing: .04em; font-size: 13px; white-space: nowrap; }
+.menu a:hover, .menu a[aria-current] { color: var(--accent); box-shadow: inset 0 -1px 0 var(--accent); }
+.menu-button { display: none; }
+
+/* Colour banner: a decorative, invented map.
+   To use a photo instead, change banner.svg to the name of your photo. */
+.banner { height: 150px; background: #f5e9e3 url("banner.svg") center / cover no-repeat; }
+
+/* Page */
+main, footer { max-width: calc(var(--page) + 48px); margin: 0 auto; padding: 0 24px; }
+section { margin-top: 72px; }
+p, ul { max-width: var(--text); margin: 0 0 14px; text-wrap: pretty; }
+
+h1 { font-size: 40px; line-height: 1.1; font-weight: 600; margin: 0 0 10px; }
+h2 { font-size: 15px; line-height: 1.6; font-weight: 600; text-transform: uppercase; letter-spacing: .09em; margin: 0 0 24px; padding-bottom: 10px; background: linear-gradient(var(--accent), var(--accent)) left bottom / 56px 4px no-repeat, linear-gradient(var(--ink), var(--ink)) left bottom / 100% 1px no-repeat; }
+h3 { font-size: 20px; line-height: 1.3; font-weight: 600; margin: 40px 0 14px; }
+h2 + h3 { margin-top: 0; }
+h4 { font-size: 15px; font-weight: 400; color: var(--grey); letter-spacing: .08em; margin: 28px 0 12px; }
+
+/* About */
+#about { margin-top: 40px; scroll-margin-top: 300px; }
+.portrait { float: right; width: 180px; height: 225px; margin: -112px 0 20px 40px; box-shadow: 0 0 0 6px #ffffff; position: relative; }
+.role { color: var(--grey); margin-bottom: 22px; }
+.profiles { margin-top: 22px; }
+.profiles a, .shortcuts a { font-weight: 600; }
+.shortcuts { font-style: italic; }
+
+/* Lists */
+ul.plain { padding-left: 20px; }
+ul.plain li { margin-bottom: 8px; }
+ul.plain li::marker { color: #888888; }
+ul.themes li { margin-bottom: 2px; }
+
+/* Papers */
+.paper { margin: 0 0 28px; }
+.paper p { margin: 0; }
+.paper .title { font-weight: 600; line-height: 1.45; }
+.paper .with { color: var(--grey); }
+.paper .lay { margin-top: 6px; }
+.paper .links { margin-top: 4px; font-size: 15px; display: flex; flex-wrap: wrap; gap: 0 20px; }
+.paper .links a, .paper .links button { display: inline-block; padding: 3px 0; }
+.paper .links button { background: none; border: 0; margin: 0; color: var(--accent); font: inherit; cursor: pointer; }
+.paper .links button::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 9px; vertical-align: 2px; border-right: 1.5px solid; border-bottom: 1.5px solid; transform: rotate(-45deg); }
+.paper .links button[aria-expanded="true"]::before { transform: rotate(45deg); vertical-align: 4px; }
+.paper .links button:hover { text-decoration: underline; text-underline-offset: 3px; }
+.paper .abstract { margin: 8px 0 0; padding-left: 14px; border-left: 1px solid #bbbbbb; font-size: 16px; }
+.paper .abstract:empty, .paper .abstract[hidden] { display: none; }
+
+footer { background: var(--tint); box-shadow: 0 0 0 100vmax var(--tint); clip-path: inset(0 -100vmax); margin-top: 80px; padding-top: 16px; padding-bottom: 24px; font-size: 15px; display: flex; justify-content: space-between; gap: 24px; }
+footer p { margin: 0; }
+
+/* Tablets and phones: the menu folds behind a button */
+@media (max-width: 940px) {
+  .has-script .topbar-inner { flex-wrap: wrap; }
+  .has-script .menu-button { display: block; background: none; border: 1px solid var(--ink); border-radius: 2px; color: var(--ink); font: inherit; font-size: 15px; padding: 8px 14px; min-height: 44px; cursor: pointer; }
+  .has-script nav { flex-basis: 100%; display: none; }
+  .has-script nav.open { display: block; }
+  .has-script .menu { display: block; padding: 4px 0 6px; }
+  .has-script .menu a { padding: 11px 0; font-size: 15px; border-top: 1px solid #dddddd; }
+  .has-script .menu a:hover, .has-script .menu a[aria-current] { box-shadow: none; }
+  html:not(.has-script) .topbar-inner { display: block; }
+  html:not(.has-script) .topbar { position: static; }
+  html:not(.has-script) .menu { flex-wrap: wrap; }
+}
+@media (max-width: 600px) {
+  h1 { font-size: 34px; }
+  section { margin-top: 56px; }
+  #about { margin-top: 24px; }
+  .banner { height: 104px; }
+  .portrait { float: none; display: block; width: 144px; height: 180px; margin: -84px 0 20px 6px; }
+  .paper .links a, .paper .links button { padding: 8px 0; }
+}
+
+@media print {
+  .topbar, .banner, .skip, .menu-button, footer a, .paper .links button { display: none; }
+  .portrait { margin-top: 0; }
+  .paper { break-inside: avoid; }
+}
